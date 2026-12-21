@@ -1,26 +1,32 @@
-# 数值分析课程大作业｜课题三：线性方程组迭代法及其在农网灌溉泵电压计算中的应用
+# Iterative Methods for Linear Systems and Rural Irrigation Feeder Voltage Calculation
 
-## 目录总览
+线性方程组迭代法（Jacobi / Gauss-Seidel / SOR）及其在农网两园区 400 V 灌溉泵低压馈线电压计算中的实现与实验复现代码及数据集。
 
-| 目录 / 文件 | 用途说明 |
+- **GitHub 仓库**：https://github.com/hhw456456/linear-iterative-rural-voltage
+
+## 仓库结构
+
+| 文件 / 目录 | 说明 |
 |---|---|
-| `报告/` | 最终提交论文（可编辑 Word `.docx` 与一致版 `.pdf`） |
-| `附件_代码与数据集/` | 纯净、独立可运行的提交附件（含全部 `代码/` 与 `数据集/`） |
-| `附件_代码与数据集.zip` | 与 `附件_代码与数据集/` 内容完全一致的压缩包，可直接上传作为论文附件 |
-| `PyCharm截图/` | 桌面版 PyCharm 2026.2.3 真实代码与运行输出截图（3 张） |
-| `实验曲线/` | 程序生成的全部 9 组论文插图（320 dpi PNG 与矢量 PDF） |
-| `结果CSV/` | 根项目直接运行生成的 9 份完整数值结果表 |
-| `课题三参考数据/` | 农网两园区逐时输入数据 `figS07-S10_hourly.csv`、配置与馈线电压模型 |
-| `课程原题与过程文档/` | 课程原题 PDF 及前期设计思路文档归档 |
-| `main.py` 等 `.py` 脚本 | 根项目可直接在 PyCharm 中一键运行的实验、绘图与报告生成脚本 |
-| `requirements.txt` | Python 依赖版本清单 |
+| `solvers.py` | 自研核心求解器：Jacobi、Gauss-Seidel（GS）、逐次超松弛（SOR）、列主元 Gauss 消去法与迭代矩阵谱半径计算 |
+| `problem_data.py` | 三类基准线性方程组（10 阶一般非对称阵、8 阶稠密对称正定阵、10 阶严格对角占优三对角阵）及参考解 |
+| `experiments.py` | 102 组对照迭代实验（全零/全一初值、3 档容差、多候选松弛因子），自动导出结果 CSV 与半对数残差图 |
+| `rural_voltage.py` | 两园区 400 V 串联低压灌溉馈线二阶对称正定压降方程求解、三工况位置对比及典型日 24 h 逐时核对 |
+| `diagrams.py` | 课题研究总体框架图、双园区馈线拓扑等效模型图与迭代求解器算法流程图绘制 |
+| `main.py` | 统一实验运行主入口，一键复现全部数值表与图表并打印汇总摘要 |
+| `课题三参考数据/` | 农网两园区逐时输入数据集 `figS07-S10_hourly.csv`、园区设备配置 `config.py` 与支路解析压降公式 `voltage.py` |
+| `结果CSV/` | 全部 9 份完整数值实验结果 CSV（直接法核验、102 组迭代总表、谱半径、迭代轨迹、农网三工况与 24 h 电压） |
+| `实验曲线/` | 程序生成的全部 9 组科研级插图（320 dpi PNG 与矢量 PDF） |
+| `requirements.txt` | Python 依赖包版本清单 |
 
-## PyCharm 复跑方式
+## 快速复现
 
-1. 使用 PyCharm 打开本目录 `D:\数值分析课程大作业`。
-2. 在右上角运行配置中选择 **`课题三_完整实验`**（脚本入口：`main.py`，工作目录：`D:\数值分析课程大作业`），点击 **Run** 即可完整重跑全部 102 组方程实验与农网电压校核并更新 `结果CSV/` 与 `实验曲线/`。
-3. 如需重新生成 Word / PDF 论文：
-   ```powershell
-   python build_report.py
-   python export_report_pdf.py
+1. 安装依赖（推荐 Python 3.12）：
+   ```bash
+   pip install -r requirements.txt
    ```
+2. 运行统一入口脚本：
+   ```bash
+   python main.py
+   ```
+   程序将自动完成三类方程组 102 组迭代对照实验以及农网三工况与典型日 24 h 节点电压核验，并将结果表和图表输出至 `结果CSV/` 与 `实验曲线/`。
