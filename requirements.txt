@@ -1,0 +1,7 @@
+numpy==2.2.6
+matplotlib==3.10.9
+python-docx==1.2.0
+Pillow==13.0.0
+PyMuPDF==1.28.2
+pywin32==312
+lxml==6.1.3

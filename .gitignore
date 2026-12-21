@@ -1,0 +1,15 @@
+# IDE and Python cache
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Course documents, personal report builders, and local submission archives
+课程原题与过程文档/
+报告/
+附件_代码与数据集/
+附件_代码与数据集.zip
+PyCharm截图/
+build_report.py
+export_report_pdf.py
